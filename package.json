@@ -1,0 +1,53 @@
+{
+  "name": "mood-player",
+  "version": "1.0.0",
+  "description": "Atmospheric Spotify desktop player with glass/solid themes, custom palettes, synced LRCLIB lyrics, discovery queue, and Firebase profile sync.",
+  "main": "main.js",
+  "author": "Abdal Mobin",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.moodplayer.app",
+    "productName": "Mood Player",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "favicon.png",
+      "manifest.json"
+    ],
+    "protocols": [
+      {
+        "name": "Mood Player OAuth",
+        "schemes": [
+          "moodplayer"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "favicon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mood Player",
+      "artifactName": "Mood-Player-Setup-${version}.exe",
+      "include": "installer.nsh"
+    }
+  }
+}

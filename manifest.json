@@ -1,0 +1,17 @@
+{
+  "name": "Mood Player",
+  "short_name": "Mood Player",
+  "description": "Atmospheric Spotify player with custom themes, synced lyrics, queue management, and listening analytics.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
