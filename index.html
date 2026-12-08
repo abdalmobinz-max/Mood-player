@@ -3,11 +3,14 @@
 <head>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,900&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0f16">
-<title>Mood Player v1.0.0</title>
+<title>Mood Player v1.0.1</title>
 <style>
 :root{--blur:24px;--sat:150%;--fade:1.2s;--radius:20px;
 --bg:#0b0f16;--film:linear-gradient(180deg,rgba(8,12,20,.45),rgba(6,9,16,.74));--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);--text:#f4f6f8;--muted:rgba(244,246,248,.64);--accent:#cfe3f5;--ink:#0b1118;--imgf:none;
@@ -24,6 +27,16 @@ html[data-theme=sunset]{--bg:#1c0b08;--film:linear-gradient(180deg,rgba(84,26,18
 html[data-theme=ocean]{--bg:#04131a;--film:linear-gradient(180deg,rgba(6,44,58,.52),rgba(3,14,22,.86));--glass:rgba(16,84,106,.28);--line:rgba(126,232,250,.24);--text:#ecfbff;--muted:rgba(206,242,252,.65);--accent:#67e8f9;--ink:#05202a;--imgf:saturate(1.04)}
 html[data-theme=daylight]{--bg:#e9eef5;--film:linear-gradient(180deg,rgba(240,245,252,.68),rgba(225,233,244,.86));--glass:rgba(255,255,255,.66);--line:rgba(20,34,58,.14);--text:#131a26;--muted:rgba(19,26,38,.62);--accent:#2563eb;--ink:#ffffff;--imgf:brightness(1.06) saturate(.92)}
 html[data-theme=cream]{--bg:#f4efe4;--film:linear-gradient(180deg,rgba(248,242,230,.68),rgba(235,226,208,.88));--glass:rgba(255,252,245,.72);--line:rgba(58,42,24,.15);--text:#241a10;--muted:rgba(36,26,16,.62);--accent:#b45309;--ink:#fffaf2;--imgf:sepia(.12) brightness(1.05)}
+html[data-theme=artistic]{--bg:#120d1d;--film:linear-gradient(155deg,rgba(28,18,52,.72),rgba(14,10,22,.88));--glass:rgba(34,25,58,.72);--line:#ffcf4a;--text:#fff7e6;--muted:rgba(255,241,208,.76);--accent:#ff5a36;--ink:#120b14;--track:rgba(255,247,230,.07);--hover:rgba(255,90,54,.24);--active:rgba(255,207,74,.26);--imgf:contrast(1.16) saturate(1.2)}
+html[data-theme=artistic] body{font-family:"Space Grotesk","Arial Black","Segoe UI",sans-serif;font-weight:700;letter-spacing:-.01em}
+html[data-theme=artistic] h1,html[data-theme=artistic] .s-head h2,html[data-theme=artistic] .ent-hero h2{font-family:"Playfair Display","Syne","Georgia",serif;font-weight:900;font-style:italic;letter-spacing:-.03em;text-shadow:3px 3px 0 #ff5a36}
+html[data-theme=artistic] .brand,html[data-theme=artistic] .panel h3,html[data-theme=artistic] .label,html[data-theme=artistic] .btn,html[data-theme=artistic] .dd-btn{font-family:"Syne","Space Grotesk","Arial Black",sans-serif;font-weight:800}
+html[data-theme=artistic] .t-title,html[data-theme=artistic] .playlist span,html[data-theme=artistic] .row b{font-weight:800}
+html[data-theme=artistic] .glass,html[data-theme=artistic] .btn,html[data-theme=artistic] .dd-btn,html[data-theme=artistic] .dd-menu,html[data-theme=artistic] .seg button,html[data-theme=artistic] .seg-tabs button,html[data-theme=artistic] .lib-pill,html[data-theme=artistic] .theme,html[data-theme=artistic] .pal-card,html[data-theme=artistic] .search,html[data-theme=artistic] .mini-in{border:2.5px solid var(--line);box-shadow:4px 4px 0 #ff5a36}
+html[data-theme=artistic] .track{border:2px solid rgba(255,207,74,.5);box-shadow:3px 3px 0 rgba(255,90,54,.65)}
+html[data-theme=artistic] .track.current,html[data-theme=artistic] .playlist.active{border-color:#ff5a36;box-shadow:4px 4px 0 #ffcf4a}
+html[data-theme=artistic] .btn.primary,html[data-theme=artistic] .seg button.active,html[data-theme=artistic] .icon.play,html[data-theme=artistic] .dd-opt.active{border:2.5px solid #ffcf4a;box-shadow:3px 3px 0 #fff7e6}
+html[data-theme=artistic] .btn:hover,html[data-theme=artistic] .dd-btn:hover,html[data-theme=artistic] .track:hover{transform:translate(-1px,-1px)}
 /* surface / theme types */
 html[data-surface=liquid-glass]{--blur:26px;--sat:165%}
 html[data-surface=haze]{--blur:42px;--sat:125%;--glass:color-mix(in srgb,var(--bg) 42%,rgba(255,255,255,.08));--line:color-mix(in srgb,var(--text) 10%,transparent)}
@@ -64,12 +77,18 @@ html.noglass .glass{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 .thumb{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;background:var(--glass);display:block}
 
 #app{position:relative;height:100vh;height:100dvh;display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));transition:opacity .35s,transform .35s}
-aside{border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;min-height:0;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;margin:2px 4px 2px;font-weight:700}
-.orb{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px var(--accent)}
-.status{font-size:12px;color:var(--muted);margin:0 4px 6px}
-.side-actions{display:grid;gap:7px}
-.label{font-size:12px;color:var(--muted);margin:10px 4px 2px;font-weight:600}
+aside{border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;min-height:0;gap:7px}
+.brand{display:flex;align-items:center;gap:9px;margin:2px 2px 1px;font-weight:700;font-size:15px}
+.orb{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.status{font-size:11.5px;color:var(--muted);margin:0 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-g-btn{width:100%;padding:8px 12px;font-size:13px}
+.side-actions{display:flex;gap:8px;align-items:center}
+.side-sp{flex:1;min-width:0;padding:9px 12px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-circle{position:relative;width:38px;height:38px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--text)}
+.profile-circle svg{width:21px;height:21px}
+.profile-circle.signed-in{border-color:var(--accent)}
+.profile-circle.signed-in::after{content:"";position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:#34d399;border:2px solid var(--bg)}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:6px 4px 2px;font-weight:600}
 .playlist-list{overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
 .playlist{display:flex;gap:10px;align-items:center;padding:7px;border-radius:12px;cursor:pointer;margin-bottom:2px;border:1px solid transparent}
 .playlist:hover{background:var(--hover)}
@@ -155,6 +174,7 @@ body.settings-open #app{opacity:0;transform:scale(.985);pointer-events:none}
 .theme[data-theme=ocean]{background:linear-gradient(135deg,#051e29,#15738c)}
 .theme[data-theme=daylight]{background:linear-gradient(135deg,#f8fafc,#cbd5e1);color:#0f172a}
 .theme[data-theme=cream]{background:linear-gradient(135deg,#fdfaf3,#e6d7bd);color:#2c1e10}
+.theme[data-theme=artistic]{background:linear-gradient(135deg,#120d1d 55%,#ff5a36 55%,#ffcf4a 100%);color:#fff7e6;border:2.5px solid #ffcf4a;box-shadow:3px 3px 0 #ff5a36;font-family:"Syne","Arial Black",sans-serif;font-weight:800}
 .pal-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding:8px 0 14px}
 .pal-card{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--track);transition:border-color .15s,background .15s}
 .pal-card:hover{background:var(--hover);border-color:var(--accent)}
@@ -206,7 +226,8 @@ main>.head{grid-row:1}main>#tracks,main>#lyrics,main>#info{grid-row:2}main>.bar{
 #menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #menu button:hover{background:var(--hover)}
 #menu .danger{color:#ffb4b4}#menu .mback{color:var(--muted)}
-.head-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;align-self:flex-start;flex:none;width:min(280px,36%)}
+.head-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;align-self:flex-start;flex:none;width:min(300px,38%)}
+.head-r-acts{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .head-r #widget{width:100%}
 #settings{z-index:8}
 #queue{position:fixed;z-index:4;top:calc(max(14px,env(safe-area-inset-top)) + 66px);right:max(14px,env(safe-area-inset-right));bottom:calc(var(--barH,72px) + 26px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 28px));border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:6px;transform:translateX(calc(100% + 30px));opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s}
@@ -388,7 +409,7 @@ main>.head{flex:none}
 main>#tracks,main>#lyrics,main>#info{flex:1;min-height:0}
 main>.bar{flex:none}
 .brand{margin:0}.status{margin:0}
-.side-actions{grid-template-columns:1fr 1fr auto}
+.side-actions{grid-template-columns:minmax(0,1fr) auto}
 .label{display:none}
 .playlist-list{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;flex:none;padding-bottom:2px}
 .playlist{flex:none;width:150px;margin:0}
@@ -418,12 +439,25 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 32px}
 .lib-pill:hover{background:var(--hover);color:var(--text)}
 .lib-pill.active{background:var(--active);color:var(--text);border-color:var(--accent)}
 .lib-pill .ic svg{width:13px;height:13px}
-.head{flex-direction:column;align-items:stretch;gap:10px}
-.head-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.head{flex-direction:column;align-items:stretch;gap:8px}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .head-top>div:first-child{min-width:0;flex:1}
-.head-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.head-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .sel,.mini-in{border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;min-height:30px}
 .sel option{background:var(--bg);color:var(--text)}
+.dd{position:relative;flex:none;display:inline-block}
+.dd-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;padding:6px 12px;border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:12px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}
+.dd-btn:hover,.dd.open .dd-btn{background:var(--hover);border-color:var(--accent)}
+.dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dd-chev{width:14px;height:14px;opacity:.72;transition:transform .2s;flex:none}
+.dd.open .dd-chev{transform:rotate(180deg);opacity:1}
+.dd-menu{position:absolute;right:0;top:calc(100% + 7px);min-width:100%;width:max-content;max-width:260px;z-index:40;border-radius:14px;padding:5px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,var(--glass));box-shadow:0 16px 40px rgba(0,0,0,.32);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));display:flex;flex-direction:column;gap:2px}
+.dd-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;border:0;background:transparent;color:var(--text);padding:8px 11px;border-radius:10px;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.dd-opt:hover{background:var(--hover)}
+.dd-opt.active{background:var(--active);color:var(--text);font-weight:600}
+.dd-opt i{font-style:normal;color:var(--accent);font-weight:700;opacity:0}
+.dd-opt.active i{opacity:1}
+.dd-btn.lg{min-height:38px;padding:8px 14px;font-size:13px;min-width:196px}
 .mini-in{width:170px;max-width:100%}
 .mini-in::placeholder{color:var(--muted)}
 .search-controls{display:flex;flex-direction:column;gap:8px;padding:0 8px}
@@ -501,10 +535,16 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 30px 30px 32px}
   <div id="acctPanel">
     <div class="brand"><i class="orb"></i>Mood Player</div>
     <div class="status" id="status">Spotify not connected</div>
+    <button class="btn js-google side-g-btn" id="googleLoginBtn" type="button">Continue with Google</button>
     <div class="side-actions">
-      <button class="btn js-google" type="button">Continue with Google</button>
-      <button class="btn primary js-spotify" type="button">Connect Spotify</button>
-      <button class="btn" id="settingsBtn" type="button" aria-label="Settings"><span class="ic" data-i="gear"></span><span class="lbl">Settings</span></button>
+      <button class="btn primary js-spotify side-sp" type="button">Connect Spotify</button>
+      <button class="btn profile-circle" id="googleSideBtn" type="button" aria-label="Open profile" title="Open profile" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <circle cx="12" cy="9.2" r="3"/>
+          <path d="M6.8 18.2a6.2 6.2 0 0 1 10.4 0"/>
+        </svg>
+      </button>
     </div>
   </div>
   <div class="search-box" id="searchBox">
@@ -534,7 +574,10 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 30px 30px 32px}
       <div><button class="ly-back" id="viewBackBtn" type="button" hidden><span class="ic" data-i="back"></span>Back</button><div class="eyebrow" id="playlistLabel">Mood Player</div><h1 id="title">Your music, your atmosphere.</h1><div class="sub2" id="headSub">Connect Spotify to get started.</div>
         <div class="head-actions" id="shufRow" hidden><button class="btn sm" id="surpriseBtn" type="button">Surprise me</button><button class="btn sm" id="undoBtn" type="button" hidden>Undo shuffle</button><button class="btn sm" id="playAllBtn" type="button" hidden>Play all</button><button class="btn sm" id="queueAllBtn" type="button" hidden>Queue all</button><button class="btn sm" id="plInfoBtn" type="button" hidden>Playlist info</button><button class="btn sm" id="dlPlBtn" type="button" hidden>Download playlist</button><select class="sel" id="sortSel" aria-label="Sort tracks" hidden><option value="orig">Original order</option><option value="title">Title (A–Z)</option><option value="artist">Artist (A–Z)</option><option value="album">Album (A–Z)</option><option value="dur_asc">Shortest first</option><option value="dur_desc">Longest first</option><option value="date_desc">Newest release</option></select><input class="mini-in" id="plFilter" type="search" placeholder="Filter tracks…" aria-label="Filter tracks in current view" autocomplete="off" hidden></div></div>
       <div class="head-r">
-        <button class="btn" id="queueBtn" type="button" aria-expanded="false" aria-controls="queue"><span class="ic" data-i="queue"></span><span id="queueBtnTxt">Show queue</span></button>
+        <div class="head-r-acts">
+          <button class="btn" id="queueBtn" type="button" aria-expanded="false" aria-controls="queue"><span class="ic" data-i="queue"></span><span id="queueBtnTxt">Show queue</span></button>
+          <button class="btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings"><span class="ic" data-i="gear"></span><span class="lbl">Settings</span></button>
+        </div>
         <div class="glass" id="widget"><img class="thumb" id="pwImg" alt=""><div class="tx"><b id="pwTitle"></b><span id="pwArtist"></span></div></div>
       </div>
     </div>
@@ -639,6 +682,7 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 30px 30px 32px}
       <button class="theme" data-theme="ocean" type="button"><b>Ocean</b><small>Deep teal</small></button>
       <button class="theme" data-theme="daylight" type="button"><b>Daylight</b><small>Crisp light</small></button>
       <button class="theme" data-theme="cream" type="button"><b>Warm paper</b><small>Soft cream</small></button>
+      <button class="theme" data-theme="artistic" type="button"><b>Artistic</b><small>Heavy &amp; outlined</small></button>
     </div>
     <div class="row"><span><b>Your palettes</b><small id="palSyncNote">Create and save your own color palettes, synced with your Google account.</small></span><div class="acts"><button class="btn sm primary" id="newPalBtn" type="button">+ New palette</button><button class="btn sm" id="palCopyBtn" type="button">Save current</button></div></div>
     <div class="pal-cards" id="palCards"></div>
@@ -686,13 +730,24 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 30px 30px 32px}
 
   <div class="glass panel">
     <h3>Player</h3>
+    <div class="row">
+      <span><b>Music quality</b><small id="qualNote">Very High (320 kbps) · Preferred bitrate for playback &amp; Spotify Connect.</small></span>
+      <select class="sel" id="qualitySel" aria-label="Select music quality">
+        <option value="auto">Automatic</option>
+        <option value="normal">Normal (96 kbps)</option>
+        <option value="high">High (160 kbps)</option>
+        <option value="very_high">Very High (320 kbps)</option>
+      </select>
+    </div>
     <div class="row"><span><b>Compact player</b><small>A slimmer bar at the bottom.</small></span><button class="toggle" role="switch" data-key="compactPlayer" type="button"><i></i></button></div>
     <div class="row"><span><b>Now playing widget</b><small>Show the current track beside the playlist title.</small></span><button class="toggle" role="switch" data-key="nowPlayingWidget" type="button"><i></i></button></div>
     <div class="row"><span><b>Track artwork in lists</b><small>Show cover thumbnails next to tracks.</small></span><button class="toggle" role="switch" data-key="showArtwork" type="button"><i></i></button></div>
     <div class="row"><span><b>Auto-Continue</b><small>Continue playing recommended tracks when your queue ends.</small></span><button class="toggle" role="switch" data-key="autoContinue" type="button"><i></i></button></div>
     <div class="row"><span><b>Open lyrics on track click</b><small>Automatically open synced lyrics whenever you click a song.</small></span><button class="toggle" role="switch" data-key="autoOpenLyrics" type="button"><i></i></button></div>
   </div>
-
+</div>
+<div class="s-wrap" id="profileWrap" hidden>
+  <div class="s-head"><button class="btn" id="profBack" type="button"><span class="ic" data-i="back"></span>Back</button><h2>Profile</h2></div>
   <div class="glass panel">
     <h3>Account</h3>
     <div class="row"><span><b id="userName">Google: not signed in</b><small id="userEmail">Sign in to sync your settings and background.</small></span><div class="acts"><button class="btn js-google" type="button">Continue with Google</button></div></div>
@@ -701,7 +756,7 @@ html.noart .track{grid-template-columns:minmax(0,1fr) auto 30px 30px 32px}
     <div class="recent-list" id="recentList" hidden></div>
     <div class="row"><span><b>Listener Info</b><small>Patterns from what you've actually played in Mood Player.</small></span><div class="acts"><button class="btn" id="statsOpenBtn" type="button">Open</button></div></div>
     <div class="row"><span><b>Erase local data</b><small>Wipe all saved logins, tokens, listening history, and local images from this device.</small></span><div class="acts"><button class="btn danger" id="eraseLocalBtn" type="button">Erase data</button></div></div>
-    <div class="row"><span><b>About</b><small>Mood Player v1.0.0</small></span></div>
+    <div class="row"><span><b>About</b><small>Mood Player v1.0.1</small></span></div>
   </div>
 </div>
 <div class="s-wrap" id="statsWrap" hidden>
@@ -747,21 +802,23 @@ const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>
 
 /* ---------- config ---------- */
 const IS_DESKTOP=!!(window.moodDesktop&&window.moodDesktop.isDesktop);
+const IS_LOOPBACK=location.hostname==="127.0.0.1"||location.hostname==="localhost";
 const CLIENT_ID="c5d4b243e9f44f928301cc5064219d9e";
-const REDIRECT_URI=IS_DESKTOP?window.moodDesktop.redirectUri:(location.origin+location.pathname.replace(/index\.html$/,""));
+const REDIRECT_URI=IS_DESKTOP?window.moodDesktop.redirectUri:(IS_LOOPBACK?(location.origin+"/callback"):(location.origin+location.pathname.replace(/index\.html$/,"")));
 const SCOPES="streaming user-read-email user-read-private playlist-read-private playlist-read-collaborative user-modify-playback-state user-read-playback-state playlist-modify-public playlist-modify-private user-top-read user-read-recently-played user-library-modify user-library-read user-follow-read";
 const API="https://api.spotify.com/v1";
 const FB_CONFIG={apiKey:"AIzaSyA6Y2TvWygBFhdvwP1fGFFCdWwvBDHtSVg",authDomain:"asthefy-3c59a.firebaseapp.com",projectId:"asthefy-3c59a",storageBucket:"asthefy-3c59a.firebasestorage.app",messagingSenderId:"162748186313",appId:"1:162748186313:web:0dd5780f0828b3311f1718",measurementId:"G-BXEJFMX154"};
 
 /* ---------- settings ---------- */
 const DEFAULT_PALETTE={bg:"#0b0f16",surface:"#171f2e",accent:"#cfe3f5",text:"#f4f6f8",muted:"#9aa7b8"};
-const DEFAULTS={theme:"glass",surfaceStyle:"liquid-glass",customPalette:{...DEFAULT_PALETTE},palettes:[],activePaletteId:"",glassEffect:true,backgroundEnabled:true,backgroundMode:"custom",useSpotifyArt:true,customBackgroundUrl:"",backgrounds:[],activeBackground:"",backgroundSlideshow:false,showArtwork:true,animatedArtwork:true,scrollingBackground:true,reduceMotion:matchMedia("(prefers-reduced-motion: reduce)").matches,nowPlayingWidget:true,compactPlayer:false,autoContinue:false,autoOpenLyrics:false};
-const THEMES=["glass","burgundy","yellow","aot","night","cinematic","obsidian","emerald","violet","sunset","ocean","daylight","cream","custom"],SURFACES=["liquid-glass","haze","tinted","solid-dark","solid-black","solid-light"],MODES=["none","custom","spotify","custom-only"];
+const DEFAULTS={theme:"glass",surfaceStyle:"liquid-glass",customPalette:{...DEFAULT_PALETTE},palettes:[],activePaletteId:"",audioQuality:"very_high",glassEffect:true,backgroundEnabled:true,backgroundMode:"custom",useSpotifyArt:true,customBackgroundUrl:"",backgrounds:[],activeBackground:"",backgroundSlideshow:false,showArtwork:true,animatedArtwork:true,scrollingBackground:true,reduceMotion:matchMedia("(prefers-reduced-motion: reduce)").matches,nowPlayingWidget:true,compactPlayer:false,autoContinue:false,autoOpenLyrics:false};
+const THEMES=["glass","burgundy","yellow","aot","night","cinematic","obsidian","emerald","violet","sunset","ocean","daylight","cream","artistic","custom"],SURFACES=["liquid-glass","haze","tinted","solid-dark","solid-black","solid-light"],MODES=["none","custom","spotify","custom-only"],QUALITIES=["auto","normal","high","very_high"];
+const QUAL_LABELS={auto:"Automatic · Adapts dynamically to your network speed.",normal:"Normal (96 kbps) · Saves data on slower connections.",high:"High (160 kbps) · Balanced clarity and bandwidth.",very_high:"Very High (256–320 kbps) · Maximum quality for Spotify Premium."};
 const hexOk=v=>typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v);
 const normPal=p=>{const r={...DEFAULT_PALETTE};if(p&&typeof p==="object")for(const k in DEFAULT_PALETTE)if(hexOk(p[k]))r[k]=p[k];return r};
 const pv={},MAXBG=20,MAXBG_BYTES=20*1024*1024;
 const normSavedPal=p=>p&&p.id?{id:String(p.id),name:String(p.name||"Custom palette").slice(0,40),...normPal(p)}:null;
-const pick=o=>{const r={};for(const k in DEFAULTS)if(k!=="customPalette"&&k!=="palettes"&&o&&typeof o[k]===typeof DEFAULTS[k])r[k]=o[k];if(!THEMES.includes(r.theme))delete r.theme;if(!SURFACES.includes(r.surfaceStyle))delete r.surfaceStyle;if(!MODES.includes(r.backgroundMode))delete r.backgroundMode;if(o&&o.customPalette)r.customPalette=normPal(o.customPalette);if(o&&Array.isArray(o.palettes))r.palettes=o.palettes.map(normSavedPal).filter(Boolean).slice(0,16);return r};
+const pick=o=>{const r={};for(const k in DEFAULTS)if(k!=="customPalette"&&k!=="palettes"&&o&&typeof o[k]===typeof DEFAULTS[k])r[k]=o[k];if(!THEMES.includes(r.theme))delete r.theme;if(!SURFACES.includes(r.surfaceStyle))delete r.surfaceStyle;if(!MODES.includes(r.backgroundMode))delete r.backgroundMode;if(!QUALITIES.includes(r.audioQuality))delete r.audioQuality;if(o&&o.customPalette)r.customPalette=normPal(o.customPalette);if(o&&Array.isArray(o.palettes))r.palettes=o.palettes.map(normSavedPal).filter(Boolean).slice(0,16);return r};
 const mk=o=>{
   const r={...DEFAULTS,...pick(o)};
   r.customPalette=normPal(r.customPalette);
@@ -965,6 +1022,9 @@ function apply(){
   document.querySelectorAll(".theme").forEach(b=>b.classList.toggle("active",b.dataset.theme===S.theme&&!previewDraft));
   document.querySelectorAll("#surfaceSeg button").forEach(b=>b.classList.toggle("active",b.dataset.surface===S.surfaceStyle));
   document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("active",b.dataset.mode===S.backgroundMode));
+  if($("qualitySel")){$("qualitySel").value=S.audioQuality||"very_high"}
+  if(window.__syncSelects)window.__syncSelects();
+  if($("qualNote")){$("qualNote").textContent=QUAL_LABELS[S.audioQuality]||QUAL_LABELS.very_high}
   renderPaletteInputs();
   renderBgList();
   paintBg(resolveBg());
@@ -1221,15 +1281,32 @@ setInterval(()=>{   /* optional rotation, only when the user turns it on */
   slideIdx=(slideIdx+1)%n;paintBg(resolveBg());renderBgList();
 },60000);
 
-/* ---------- settings UI ---------- */
-function openSettings(o){
-  if(o){closeQueue();closeMobileMenu()}else backToStats(true);
+/* ---------- settings & profile UI ---------- */
+let settingsOrigin="settingsBtn",statsFrom="settingsMain";
+function openSettings(o,fromProfile){
+  if(o){
+    closeQueue();closeMobileMenu();
+    $("discWrap").hidden=true;$("statsWrap").hidden=true;
+    $("settingsMain").hidden=!!fromProfile;
+    $("profileWrap").hidden=!fromProfile;
+    settingsOrigin=fromProfile?"googleSideBtn":"settingsBtn";
+  }else{
+    backToStats(true);
+  }
   document.body.classList.toggle("settings-open",o);
   $("app").inert=o;$("settings").inert=!o;
-  if(o){$("settings").scrollTop=0;$("backBtn").focus()}else $("settingsBtn").focus();
+  if(o){$("settings").scrollTop=0;$(fromProfile?"profBack":"backBtn").focus()}
+  else{
+    $("profileWrap").hidden=true;$("settingsMain").hidden=false;
+    const ret=$(settingsOrigin);
+    if(ret&&!ret.hidden)ret.focus();else $("settingsBtn").focus();
+  }
 }
-$("settingsBtn").onclick=()=>openSettings(true);
+function openProfile(){openSettings(true,true)}
+$("settingsBtn").onclick=()=>openSettings(true,false);
 $("backBtn").onclick=()=>openSettings(false);
+$("profBack").onclick=()=>openSettings(false);
+$("googleSideBtn").onclick=openProfile;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("settings-open"))openSettings(false)});
 document.querySelectorAll(".toggle").forEach(b=>b.onclick=()=>{
   const k=b.dataset.key;S[k]=!S[k];
@@ -1316,6 +1393,69 @@ $("palCards").addEventListener("click",e=>{
 });
 $("palCards").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest('[data-pact="use"]')){e.preventDefault();e.target.click()}});
 
+$("qualitySel").onchange=e=>{
+  const v=e.target.value;if(!QUALITIES.includes(v))return;
+  S.audioQuality=v;save();apply();
+  toast("Music quality set to "+(v==="very_high"?"Very High (320 kbps)":v==="high"?"High (160 kbps)":v==="normal"?"Normal (96 kbps)":"Automatic")+".");
+};
+/* ---------- theme-matched custom dropdowns (replaces OS native select menus) ---------- */
+(function initCustomSelects(){
+  const list=[];
+  const closeAll=except=>{
+    list.forEach(({wrap,btn,menu})=>{
+      if(wrap===except)return;
+      wrap.classList.remove("open");btn.setAttribute("aria-expanded","false");menu.hidden=true;
+    });
+  };
+  const syncItem=({sel,wrap,label,menu})=>{
+    wrap.hidden=sel.hidden;
+    const val=sel.value;
+    const opts=[...sel.options];
+    const cur=opts.find(o=>o.value===val)||opts[0];
+    label.textContent=cur?cur.textContent:"";
+    menu.innerHTML=opts.map(o=>`<button class="dd-opt${o.value===val?" active":""}" type="button" role="option" aria-selected="${o.value===val}" data-val="${esc(o.value)}"><span>${esc(o.textContent)}</span><i>✓</i></button>`).join("");
+  };
+  document.querySelectorAll("select.sel").forEach(sel=>{
+    const wrap=document.createElement("div");
+    wrap.className="dd";wrap.hidden=sel.hidden;
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="dd-btn"+(sel.id==="qualitySel"?" lg":"");
+    btn.setAttribute("aria-haspopup","listbox");btn.setAttribute("aria-expanded","false");
+    if(sel.getAttribute("aria-label"))btn.setAttribute("aria-label",sel.getAttribute("aria-label"));
+    const label=document.createElement("span");
+    const chev=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    chev.setAttribute("viewBox","0 0 24 24");chev.setAttribute("fill","none");chev.setAttribute("stroke","currentColor");
+    chev.setAttribute("stroke-width","2.2");chev.setAttribute("stroke-linecap","round");chev.setAttribute("stroke-linejoin","round");
+    chev.classList.add("dd-chev");
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","m6 9 6 6 6-6");
+    chev.appendChild(path);btn.append(label,chev);
+    const menu=document.createElement("div");menu.className="dd-menu glass";menu.setAttribute("role","listbox");menu.hidden=true;
+    wrap.append(btn,menu);
+    sel.style.display="none";
+    sel.after(wrap);
+    const entry={sel,wrap,btn,label,menu};
+    list.push(entry);
+    syncItem(entry);
+    new MutationObserver(()=>syncItem(entry)).observe(sel,{attributes:true,attributeFilter:["hidden"]});
+    btn.onclick=e=>{
+      e.stopPropagation();
+      const willOpen=menu.hidden;
+      closeAll(willOpen?wrap:null);
+      menu.hidden=!willOpen;wrap.classList.toggle("open",willOpen);btn.setAttribute("aria-expanded",String(willOpen));
+    };
+    menu.onclick=e=>{
+      const opt=e.target.closest("[data-val]");if(!opt)return;
+      sel.value=opt.dataset.val;
+      closeAll(null);
+      syncItem(entry);
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+      btn.focus();
+    };
+  });
+  document.addEventListener("click",e=>{if(!e.target.closest(".dd"))closeAll(null)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".dd.open")){e.stopImmediatePropagation();closeAll(null)}},true);
+  window.__syncSelects=()=>list.forEach(syncItem);
+})();
 document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{
   S.backgroundMode=b.dataset.mode;
   if(S.backgroundMode!=="none")S.backgroundEnabled=true;
@@ -1465,6 +1605,11 @@ async function googleToggle(){
       googleAuthState=rand(24);
       await window.moodDesktop.startGoogleAuth(googleAuthState);
       toast("Complete Google sign-in in your browser…",7000);
+    }else if(IS_LOOPBACK){
+      googleAuthState=rand(24);
+      const r=await fetch("/desktop/start-google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({state:googleAuthState})}).catch(()=>null);
+      if(r&&r.ok){startDesktopAuthPoll();toast("Complete Google sign-in in your default browser…",7000)}
+      else{googleAuthState="";await Au.signInWithPopup(fb.auth,new Au.GoogleAuthProvider())}
     }else{
       await Au.signInWithPopup(fb.auth,new Au.GoogleAuthProvider());
     }
@@ -1476,15 +1621,23 @@ async function googleToggle(){
 }
 function renderAccount(){
   $("userName").textContent=user?(user.displayName||"Google user"):"Google: not signed in";
-  $("userEmail").textContent=user?user.email:(fb===null?"Sign in to sync your settings and background.":"Sign in to sync your settings and background.");
+  $("userEmail").textContent=user?user.email:"Sign in to sync your settings, palettes, and background.";
   document.querySelectorAll(".js-google").forEach(b=>b.textContent=user?"Sign out of Google":"Continue with Google");
+  const gLogin=$("googleLoginBtn");if(gLogin)gLogin.hidden=!!user;
+  const gIcon=$("googleSideBtn");
+  if(gIcon){
+    gIcon.hidden=!user;
+    gIcon.classList.toggle("signed-in",!!user);
+    const lbl=user?`Open Profile (${user.displayName||user.email||"Google"})`:"Open Profile";
+    gIcon.title=lbl;gIcon.setAttribute("aria-label",lbl);
+  }
   const on=!!accessToken;
   document.querySelectorAll(".js-spotify").forEach(b=>{b.textContent=on?"Disconnect Spotify":"Connect Spotify";b.classList.toggle("primary",!on)});
   $("spStatus").textContent=on?"Connected":"Not connected";
   $("libPills").hidden=!on;
   renderStatus();
 }
-let spMsg="";
+let spMsg="",sdkErr="";
 function renderStatus(){$("status").textContent=(spMsg||(accessToken?"Spotify connected":"Spotify not connected"))+(user?" · Google signed in":"")}
 document.addEventListener("click",e=>{
   if(e.target.closest(".js-google"))googleToggle();
@@ -1551,6 +1704,10 @@ async function spotifyLogin(){
     if(IS_DESKTOP){
       window.moodDesktop.openExternal(u.href);
       toast("Complete Spotify login in your browser…",7000);
+    }else if(IS_LOOPBACK){
+      const r=await fetch("/desktop/open-external",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u.href})}).catch(()=>null);
+      if(r&&r.ok){startDesktopAuthPoll();toast("Complete Spotify login in your default browser…",7000)}
+      else location.assign(u.href);
     }else{
       location.assign(u.href);
     }
@@ -1603,14 +1760,14 @@ function clearSession(){
   if(IS_DESKTOP)window.moodDesktop.secureDeleteKeys(["sp_access_token","sp_refresh_token","sp_expires_at","sp_scope","sp_verifier","sp_state"]).catch(()=>{});
   accessToken=refreshToken=spScope=pkceVerifier=pkceState="";expiresAt=0;
   try{player&&player.disconnect()}catch{}
-  player=null;deviceId=null;tracks=[];pls=[];curPl=null;curLib="";viewMode="playlist";viewStack=[];entData=null;plNext=null;plTotal=0;sortBy="orig";plFilter="";curUri="";st=null;nowArt="";spMsg="";
+  player=null;deviceId=null;tracks=[];pls=[];curPl=null;curLib="";viewMode="playlist";viewStack=[];entData=null;plNext=null;plTotal=0;sortBy="orig";plFilter="";curUri="";st=null;nowArt="";spMsg="";sdkErr="";
   $("playlists").innerHTML='<div class="empty">Connect Spotify to load your playlists.</div>';
   $("libPills").hidden=true;document.querySelectorAll(".lib-pill").forEach(b=>b.classList.remove("active"));
   $("tracks").innerHTML='<div class="empty">Connect your Spotify account to see and play your tracks.<button class="btn primary js-spotify" type="button">Connect Spotify</button></div>';
   $("playlistLabel").textContent="Mood Player";$("title").textContent="Your music, your atmosphere.";$("headSub").textContent="Connect Spotify to get started.";
   $("viewBackBtn").hidden=true;$("searchControls").hidden=true;
   $("nowTitle").textContent="Nothing playing";$("nowArtist").textContent="Pick a track";$("nowImg").src=BLANK;$("widget").classList.remove("show");
-  document.title="Mood Player v1.0.0";updPlay();flushAcc();closeLyrics();lyUri="";lyData=null;lyCache.clear();quietExitSearch();meId="";closeMenu();closeInfo(true);queue=[];qHist=[];nowT=null;saveQueueState();closeQueue();recoReset();shuffles.clear();queueSrc={pid:"",shuffled:false};updShuffleUI();recent.items=[];recent.state="idle";recent.at=0;libCache={liked:null,top:null,recent:null,albums:null,artists:null};if(!$("recentList").hidden)renderRecent();
+  document.title="Mood Player v1.0.1";updPlay();flushAcc();closeLyrics();lyUri="";lyData=null;lyCache.clear();quietExitSearch();meId="";closeMenu();closeInfo(true);queue=[];qHist=[];nowT=null;saveQueueState();closeQueue();recoReset();shuffles.clear();queueSrc={pid:"",shuffled:false};updShuffleUI();recent.items=[];recent.state="idle";recent.at=0;libCache={liked:null,top:null,recent:null,albums:null,artists:null};if(!$("recentList").hidden)renderRecent();
   renderAccount();apply();
 }
 function spotifyLogout(){clearSession();toast("Spotify disconnected.")}
@@ -1669,7 +1826,8 @@ async function loadPlaylists(keep){
   pls=items;
   $("libPills").hidden=!accessToken;
   $("playlists").innerHTML=pls.length?pls.map((p,i)=>`<div class="playlist" data-i="${i}" role="button" tabindex="0">${p.images?.length?`<img class="thumb" loading="lazy" src="${esc(safeUrl(p.images.at(-1).url)||BLANK)}" alt="">`:'<i class="thumb"></i>'}<span>${esc(p.name)}</span></div>`).join(""):'<div class="empty">No playlists found on this account.</div>';
-  spMsg=deviceId?"":"Spotify connected";renderStatus();
+  if(!deviceId&&!sdkErr&&(!spMsg||spMsg==="Connecting to Spotify…"))spMsg="Spotify connected";
+  renderStatus();
   if(keep&&curPl){const k=pls.findIndex(x=>x.id===curPl.id);if(k>=0)curPl=pls[k];document.querySelectorAll(".playlist")[k]?.classList.add("active")}
   else if(pls.length&&viewMode==="playlist"&&!curLib)selectPlaylist(0);
 }
@@ -2182,14 +2340,30 @@ clickable("tracks",i=>{
 /* ---------- playback ---------- */
 async function playTrack(t,fast){
   if(!t)return false;
-  if(!player||!deviceId){toast("The player is still starting, or this account needs Spotify Premium for web playback.");return false}
+  let targetDev=deviceId;
+  if(!targetDev&&accessToken&&!sdkErr&&window.Spotify&&window.Spotify.Player){
+    initSpotifyPlayer(false);
+    for(let w=0;w<12&&!deviceId&&!sdkErr;w++)await sleep(200);
+    targetDev=deviceId;
+  }
+  if(!targetDev){
+    try{
+      const d=await api("/me/player/devices");
+      const active=(d?.devices||[]).find(x=>x&&x.is_active&&x.id)||((d?.devices||[]).find(x=>x&&x.id));
+      if(active)targetDev=active.id;
+    }catch{}
+  }
+  if(!targetDev){
+    toast(sdkErr||"Spotify Premium or an active Spotify Connect device is required for playback.",6000);
+    return false;
+  }
   try{
     expectUri=t.uri;
     if(!fast){
-      player.activateElement&&player.activateElement();
-      await api("/me/player",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({device_ids:[deviceId],play:false})}).catch(()=>{});
+      player&&player.activateElement&&player.activateElement();
+      await api("/me/player",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({device_ids:[targetDev],play:false})}).catch(()=>{});
     }
-    await api(`/me/player/play?device_id=${encodeURIComponent(deviceId)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({uris:[t.uri]})});
+    await api(`/me/player/play?device_id=${encodeURIComponent(targetDev)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({uris:[t.uri]})});
     setNow(t);return true;
   }catch(e){toast("Could not start playback: "+e.message);return false}
 }
@@ -2284,15 +2458,18 @@ setInterval(()=>{
   $("seek").max=st.dur||1;$("seek").value=p;fill($("seek"));$("pos").textContent=fmt(p);$("dur").textContent=fmt(st.dur);
   lyricSync(p);
 },250);
-window.onSpotifyWebPlaybackSDKReady=()=>{
-  if(!accessToken)return;
+function initSpotifyPlayer(forceRecreate){
+  if(!accessToken||!window.Spotify||!window.Spotify.Player)return false;
+  if(player&&!forceRecreate)return true;
+  if(player){try{player.disconnect()}catch{}player=null;deviceId=null}
+  sdkErr="";
   player=new Spotify.Player({name:"Mood Player",getOAuthToken:async cb=>{if(Date.now()>expiresAt-60000)await refresh();cb(accessToken)},volume:muted?0:vol,enableMediaSession:true});
-  const msg=m=>{spMsg=m;renderStatus()};
-  player.addListener("ready",({device_id})=>{deviceId=device_id;msg("")});
-  player.addListener("not_ready",()=>{deviceId=null;msg("Spotify player offline")});
-  player.addListener("account_error",()=>msg("Spotify Premium is required for playback"));
-  player.addListener("initialization_error",()=>msg("Spotify player could not start"));
-  player.addListener("authentication_error",()=>msg("Spotify authentication error"));
+  const msg=(m,isErr)=>{spMsg=m;if(isErr)sdkErr=m;else if(!m)sdkErr="";renderStatus()};
+  player.addListener("ready",({device_id})=>{deviceId=device_id;msg("",false)});
+  player.addListener("not_ready",()=>{deviceId=null;msg("Spotify player offline",false)});
+  player.addListener("account_error",e=>msg("Spotify Premium is required: "+(e?.message||"account error"),true));
+  player.addListener("initialization_error",e=>{logDiag("sdk_init",e?.message||e);msg("Built-in player DRM unavailable: "+(e?.message||"use Spotify Connect or Browser"),true)});
+  player.addListener("authentication_error",e=>msg("Spotify auth error: "+(e?.message||"reconnect Spotify"),true));
   player.addListener("playback_error",({message})=>toast("Playback error: "+message));
   player.addListener("player_state_changed",s=>{
     if(!s)return;
@@ -2305,8 +2482,10 @@ window.onSpotifyWebPlaybackSDKReady=()=>{
     if(t)setNow(t);
     updPlay();
   });
-  player.connect().then(ok=>{if(!ok)msg("Spotify player could not connect")}).catch(()=>msg("Spotify player error"));
-};
+  player.connect().then(ok=>{if(!ok)msg("Spotify player could not connect",true)}).catch(()=>msg("Spotify player error",true));
+  return true;
+}
+window.onSpotifyWebPlaybackSDKReady=()=>initSpotifyPlayer(false);
 
 async function openDeviceModal(){
   if(!accessToken)return toast("Connect Spotify first.");
@@ -3969,8 +4148,8 @@ async function renderStats(){
   body.innerHTML=sec.join("");
   requestAnimationFrame(()=>{const w=$("tlWrap");if(w)w.scrollLeft=w.scrollWidth});   /* this DOM is freshly created each render, so this never interrupts an in-progress user scroll */
 }
-function openStats(){$("settingsMain").hidden=true;$("statsWrap").hidden=false;$("settings").scrollTop=0;renderStats()}
-function backToStats(){$("discWrap").hidden=true;if($("statsWrap").hidden)return;$("statsWrap").hidden=true;$("settingsMain").hidden=false}
+function openStats(){statsFrom=!$("profileWrap").hidden?"profileWrap":"settingsMain";$("settingsMain").hidden=true;$("profileWrap").hidden=true;$("statsWrap").hidden=false;$("settings").scrollTop=0;renderStats()}
+function backToStats(forceClose){$("discWrap").hidden=true;if($("statsWrap").hidden)return;$("statsWrap").hidden=true;if(!forceClose)$(statsFrom||"settingsMain").hidden=false}
 $("statsOpenBtn").onclick=openStats;
 $("statsBack").onclick=backToStats;
 document.querySelectorAll("#statsPeriodSeg button").forEach(b=>b.onclick=()=>{
@@ -4156,38 +4335,63 @@ updIdle();
 async function startSpotifySession(){
   renderAccount();
   if(!accessToken)return;
-  if(!document.querySelector('script[src*="sdk.scdn.co/spotify-player.js"]')){
-    const s=document.createElement("script");s.src="https://sdk.scdn.co/spotify-player.js";document.head.appendChild(s);
+  spMsg="Connecting to Spotify…";sdkErr="";renderStatus();
+  const s=document.querySelector('script[src*="sdk.scdn.co/spotify-player.js"]');
+  if(!s){
+    const sc=document.createElement("script");
+    sc.src="https://sdk.scdn.co/spotify-player.js";
+    sc.onerror=()=>{sdkErr="Could not load Spotify Player script.";spMsg=sdkErr;renderStatus()};
+    document.head.appendChild(sc);
+  }else if(window.Spotify&&window.Spotify.Player&&!player){
+    initSpotifyPlayer(false);
   }
-  spMsg="Connecting to Spotify…";renderStatus();
   try{await loadPlaylists()}catch(e){spMsg="";renderStatus();if(accessToken)toast("Could not load playlists: "+e.message,7000)}
 }
-if(IS_DESKTOP&&typeof window.moodDesktop.onOAuthCallback==="function"){
-  window.moodDesktop.onOAuthCallback(async payload=>{
+async function handleDesktopOAuthPayload(payload){
+  try{
+    if(!payload)return;
+    if(payload.error)throw Error("Spotify denied access: "+payload.error);
+    if(payload.code){
+      const ok=await exchangeCode(payload);
+      if(ok){await startSpotifySession();toast("Spotify connected.");window.focus()}
+    }
+  }catch(e){toast(e.message,7000)}
+}
+async function handleDesktopGooglePayload(payload){
+  try{
+    if(!payload)return;
+    if(payload.error)throw Error(payload.error);
+    if(!googleAuthState||payload.state!==googleAuthState)throw Error("Google sign-in state mismatch. Try again.");
+    googleAuthState="";
+    if(!fb)await initFirebase();
+    if(!fb)throw Error("Firebase is unavailable.");
+    const cred=fb.Au.GoogleAuthProvider.credential(payload.idToken||null,payload.accessToken||null);
+    await fb.Au.signInWithCredential(fb.auth,cred);
+    toast("Signed in with Google.");
+    window.focus();
+  }catch(e){toast("Google sign-in failed: "+(e.message||e),7000)}
+}
+let desktopPollTimer=null,desktopPollLeft=0;
+function startDesktopAuthPoll(){
+  desktopPollLeft=300;
+  if(desktopPollTimer)return;
+  desktopPollTimer=setInterval(async()=>{
+    if(--desktopPollLeft<=0){clearInterval(desktopPollTimer);desktopPollTimer=null;return}
     try{
-      if(!payload)return;
-      if(payload.error)throw Error("Spotify denied access: "+payload.error);
-      if(payload.code){
-        const ok=await exchangeCode(payload);
-        if(ok){await startSpotifySession();toast("Spotify connected.")}
-      }
-    }catch(e){toast(e.message,7000)}
-  });
+      const r=await fetch("/desktop/poll-auth",{cache:"no-store"});
+      if(!r.ok)return;
+      const d=await r.json();
+      if(d.oauth)await handleDesktopOAuthPayload(d.oauth);
+      if(d.google)await handleDesktopGooglePayload(d.google);
+      if((d.oauth||d.google)&&!googleAuthState&&!pkceState){clearInterval(desktopPollTimer);desktopPollTimer=null}
+    }catch{}
+  },600);
+}
+if(IS_DESKTOP&&typeof window.moodDesktop.onOAuthCallback==="function"){
+  window.moodDesktop.onOAuthCallback(handleDesktopOAuthPayload);
 }
 if(IS_DESKTOP&&typeof window.moodDesktop.onGoogleCallback==="function"){
-  window.moodDesktop.onGoogleCallback(async payload=>{
-    try{
-      if(!payload)return;
-      if(payload.error)throw Error(payload.error);
-      if(!googleAuthState||payload.state!==googleAuthState)throw Error("Google sign-in state mismatch. Try again.");
-      googleAuthState="";
-      if(!fb)await initFirebase();
-      if(!fb)throw Error("Firebase is unavailable.");
-      const cred=fb.Au.GoogleAuthProvider.credential(payload.idToken||null,payload.accessToken||null);
-      await fb.Au.signInWithCredential(fb.auth,cred);
-      toast("Signed in with Google.");
-    }catch(e){toast("Google sign-in failed: "+(e.message||e),7000)}
-  });
+  window.moodDesktop.onGoogleCallback(handleDesktopGooglePayload);
 }
 (async()=>{
   try{await callback()}catch(e){toast(e.message,7000)}

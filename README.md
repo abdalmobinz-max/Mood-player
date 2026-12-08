@@ -6,19 +6,21 @@ Atmospheric Spotify desktop player featuring Liquid Glass, Haze, and solid dark/
 
 ```text
 /
-├── index.html              # Core web/desktop UI & application logic
-├── main.js                 # Electron main process (loopback OAuth, Google Chrome auth, background timers)
-├── preload.js              # Secure contextBridge (OS safeStorage token encryption, external links)
-├── installer.nsh           # Clean NSIS uninstaller script (full userData/cache/registry wipe option)
-├── package.json            # Electron & electron-builder NSIS packaging config
+├── index.html                        # Core web/desktop UI & application logic
+├── main.js                           # Desktop loopback server, Chrome/Edge/Brave --app window & auth relay
+├── preload.js                        # Secure contextBridge (Electron fallback OS safeStorage bridge)
+├── installer.nsh                     # Clean NSIS uninstaller script (full userData/cache/registry wipe option)
+├── .github/workflows/
+│   └── release-mac-arm64.yml         # GitHub Actions (macos-14) Apple Silicon .dmg & .pkg release workflow
+├── package.json                      # Electron & electron-builder Win/Mac arm64 packaging config
 ├── package-lock.json
-├── favicon.png             # App icon & PWA icon
-├── manifest.json           # Web app manifest
+├── favicon.png                       # App icon & PWA icon
+├── manifest.json                     # Web app manifest
 ├── .gitignore
 ├── README.md
-└── releases/
-    ├── Mood-Player-Setup-1.0.0.exe    # Standalone Windows NSIS installer
-    └── Mood-Player-Source-1.0.0.zip   # Clean "Build Your Own" source archive
+└── release 1.0.1/                    # Local release outputs (git-ignored; upload via GitHub Releases)
+    ├── Mood-Player-Setup-1.0.1.exe   # Windows desktop NSIS installer
+    └── Mood-Player-Source-1.0.1.zip  # Clean "Build Your Own" source archive
 ```
 
 ## Spotify Developer Dashboard Setup
@@ -75,11 +77,19 @@ npm install
 npm start
 ```
 
-### Build the Windows `.exe` Installer
-```bash
-npm run dist:win
-```
-The compiled NSIS installer (`Mood-Player-Setup-1.0.0.exe`) is written to `dist/`, and the published release binaries live in `releases/`.
+### Build Installers
+
+- **Windows Desktop Installer (`Mood-Player-Setup-1.0.1.exe`):**
+  ```bash
+  npm run dist:win
+  ```
+- **macOS Apple Silicon (`arm64` `.dmg` & `.pkg`, run on macOS / Apple Silicon):**
+  ```bash
+  npm run dist:mac
+  ```
+  Pushing a `v*` tag to GitHub also runs `.github/workflows/release-mac-arm64.yml` on `macos-14` (Apple Silicon) and attaches `Mood-Player-1.0.1-arm64.dmg` and `Mood-Player-1.0.1-arm64.pkg` to the GitHub Release.
+
+Compiled release files stay out of git `main` (`release 1.0.1/` is in `.gitignore`) and are published via the GitHub **Releases** tab.
 
 ## Desktop Security & Performance Notes
 - **Token Encryption:** Spotify OAuth tokens and PKCE state are encrypted at the OS level via Electron `safeStorage` (`preload.js` IPC bridge) in desktop builds.

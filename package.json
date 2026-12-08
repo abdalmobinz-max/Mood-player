@@ -1,13 +1,14 @@
 {
   "name": "mood-player",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Atmospheric Spotify desktop player with glass/solid themes, custom palettes, synced LRCLIB lyrics, discovery queue, and Firebase profile sync.",
   "main": "main.js",
   "author": "Abdal Mobin",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis"
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg pkg --arm64"
   },
   "devDependencies": {
     "electron": "^31.7.7",
@@ -16,6 +17,13 @@
   "build": {
     "appId": "com.moodplayer.app",
     "productName": "Mood Player",
+    "electronVersion": "31.7.7+wvcus",
+    "npmRebuild": false,
+    "electronDownload": {
+      "mirror": "https://github.com/castlabs/electron-releases/releases/download/",
+      "customDir": "v31.7.7+wvcus",
+      "customFilename": "electron-v31.7.7+wvcus-win32-x64.zip"
+    },
     "directories": {
       "output": "dist"
     },
@@ -39,6 +47,38 @@
         "nsis"
       ],
       "icon": "favicon.png"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "favicon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "pkg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "Mood-Player-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Mood Player ${version}",
+      "contents": [
+        { "x": 140, "y": 200 },
+        { "x": 400, "y": 200, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "pkg": {
+      "allowAnywhere": false,
+      "allowCurrentUserHome": false,
+      "allowRootDirectory": true,
+      "installLocation": "/Applications"
     },
     "nsis": {
       "oneClick": false,
