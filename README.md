@@ -1,6 +1,6 @@
 # Mood Player
 
-Atmospheric Spotify desktop player featuring Liquid Glass, Haze, and solid dark/light surfaces, curated color palettes synced across devices, synced LRCLIB lyrics, smart discovery queue, and listening analytics.
+Atmospheric Spotify desktop & web player featuring Liquid Glass, Haze, solid dark/light surfaces, and the bold **Artistic** theme, plus synced color palettes, a dedicated Profile view, music quality settings, synced LRCLIB lyrics, smart discovery queue, and listening analytics.
 
 ## Repository Layout
 
@@ -27,14 +27,14 @@ Atmospheric Spotify desktop player featuring Liquid Glass, Haze, and solid dark/
 
 To sign in with Spotify (both desktop `.exe` and web dev modes), register **both** Redirect URIs in your Spotify Developer Dashboard app (`Client ID` in `index.html`):
 
-1. **Windows Desktop App (Loopback OAuth):**
+1. **Desktop App — Windows & macOS (Loopback OAuth):**
    `http://127.0.0.1:43821/callback`
-2. **Custom Protocol (optional fallback):**
+2. **Custom Protocol (optional Electron fallback):**
    `moodplayer://callback`
 3. **Web / Local Dev Server (optional):**
    Your hosted HTTPS URL (e.g., `https://your-domain.example/index.html`) or local dev origin.
 
-`Mood Player` automatically selects `http://127.0.0.1:43821/callback` when running inside the Windows desktop app and `location.origin + location.pathname` when opened in a web browser.
+`Mood Player` automatically selects `http://127.0.0.1:43821/callback` when running on the desktop loopback origin (`127.0.0.1` / `localhost`) and `location.origin + location.pathname` when opened on a hosted web origin.
 
 ### Required Spotify API Scopes
 The PKCE login requests:
@@ -68,7 +68,8 @@ And ensure `127.0.0.1` is added under **Firebase Authentication → Settings →
 ## Build & Run from Source
 
 ### Prerequisites
-- Windows 10/11 (x64)
+- Windows 10/11 (`x64`) or macOS Apple Silicon (`arm64`)
+- Google Chrome, Microsoft Edge, or Brave installed (used for the borderless `--app` window with certified Widevine DRM playback)
 - Node.js 18+ (`node -v`) and npm
 
 ### Run in Development
@@ -91,7 +92,7 @@ npm start
 
 Compiled release files stay out of git `main` (`release 1.0.1/` is in `.gitignore`) and are published via the GitHub **Releases** tab.
 
-## Desktop Security & Performance Notes
-- **Token Encryption:** Spotify OAuth tokens and PKCE state are encrypted at the OS level via Electron `safeStorage` (`preload.js` IPC bridge) in desktop builds.
-- **Process Isolation:** `BrowserWindow` runs with `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true`.
-- **Reliable Background Playback:** `backgroundThrottling: false` prevents Windows from pausing playback progress and auto-queue transitions while minimized, while idle CSS backdrop drift animations pause automatically when unfocused.
+## Desktop Architecture, Security & Performance Notes
+- **DRM-Compatible Desktop Window:** `main.js` starts a local loopback server on `127.0.0.1:43821` and opens the player in a standalone borderless Chrome/Edge/Brave `--app` window using an isolated app profile (`userData/BrowserProfile`) so Spotify Web Playback SDK runs with certified Widevine DRM.
+- **Default-Browser Sign-In Relay:** Spotify and Google sign-ins open in your system's default browser (using your existing signed-in sessions), auto-close the callback tab, and sync credentials cleanly back to the Mood Player window.
+- **Electron Fallback & Isolation:** If no supported Chromium browser is installed, Mood Player falls back to a sandboxed Electron `BrowserWindow` (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `backgroundThrottling: false`) with OS-level `safeStorage` token encryption via `preload.js`.
